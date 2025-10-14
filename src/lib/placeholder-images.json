@@ -1,3 +1,16 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "avatar-ai",
+      "description": "AI avatar placeholder",
+      "imageUrl": "https://picsum.photos/seed/sage-ai/40/40",
+      "imageHint": "robot logo"
+    },
+    {
+      "id": "avatar-user",
+      "description": "User avatar placeholder",
+      "imageUrl": "https://picsum.photos/seed/sage-user/40/40",
+      "imageHint": "person avatar"
+    }
+  ]
 }

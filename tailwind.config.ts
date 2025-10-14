@@ -10,9 +10,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
-        code: ['monospace'],
+        body: ['Exo 2', 'sans-serif'],
+        headline: ['Exo 2', 'sans-serif'],
+        code: ['Roboto Mono', 'monospace'],
       },
       colors: {
         background: 'hsl(var(--background))',
@@ -92,6 +92,10 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+      },
+      boxShadow: {
+        'glow-accent': '0 0 15px hsl(var(--accent) / 0.6), 0 0 5px hsl(var(--accent) / 0.8)',
+        'glow-primary': '0 0 15px hsl(var(--primary) / 0.6), 0 0 5px hsl(var(--primary) / 0.8)',
       },
     },
   },
