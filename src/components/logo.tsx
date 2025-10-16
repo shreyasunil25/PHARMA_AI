@@ -10,7 +10,7 @@ export function Logo({ className }: { className?: string }) {
       )}
     >
       <BrainCircuit className="h-7 w-7 text-primary [filter:drop-shadow(0_0_3px_hsl(var(--primary)))]" />
-      <span>Sage Chat</span>
+      <span>Pharma AI</span>
     </div>
   );
 }

@@ -28,11 +28,12 @@ export default function SignupPage() {
   const [state, formAction] = useFormState(signupAction, null);
 
   return (
+    <div className="flex items-center justify-center min-h-screen">
     <Card className="w-full max-w-sm border-primary/20 shadow-glow-primary">
       <CardHeader>
         <CardTitle className="text-2xl font-headline">Sign Up</CardTitle>
         <CardDescription>
-          Create an account to start your journey with Sage Chat.
+          Create an account to start your journey with Pharma AI.
         </CardDescription>
       </CardHeader>
       <form action={formAction}>
@@ -68,5 +69,6 @@ export default function SignupPage() {
         </CardFooter>
       </form>
     </Card>
+    </div>
   );
 }

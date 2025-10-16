@@ -28,6 +28,7 @@ export default function LoginPage() {
   const [state, formAction] = useFormState(loginAction, null);
 
   return (
+  <div className="flex items-center justify-center min-h-screen">
     <Card className="w-full max-w-sm border-primary/20 shadow-glow-primary">
       <CardHeader>
         <CardTitle className="text-2xl font-headline">Login</CardTitle>
@@ -64,5 +65,6 @@ export default function LoginPage() {
         </CardFooter>
       </form>
     </Card>
+    </div>
   );
 }

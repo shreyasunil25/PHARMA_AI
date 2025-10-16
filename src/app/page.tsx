@@ -24,12 +24,10 @@ export default function Home() {
             />
           </div>
           <h1 className="text-4xl md:text-6xl font-bold font-headline tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-foreground to-foreground/60">
-            Welcome to Sage Chat
+            Welcome to Pharma AI
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-            Engage with our next-generation AI. Experience intelligent
-            conversations, source attribution, and creative suggestions in a
-            sleek, futuristic interface.
+            An AI solution to your healthcare needs.
           </p>
           <div className="mt-8 flex justify-center gap-4">
             <Button asChild size="lg">
@@ -44,7 +42,7 @@ export default function Home() {
         </div>
       </main>
       <footer className="p-4 md:p-6 text-center text-xs text-muted-foreground">
-        &copy; {new Date().getFullYear()} Sage Chat. All rights reserved.
+        &copy; {new Date().getFullYear()} Pharma AI. All rights reserved.
       </footer>
     </div>
   );

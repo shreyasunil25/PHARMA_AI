@@ -90,7 +90,7 @@ export default function ChatPage() {
                 <Sparkles className="w-10 h-10 text-primary [filter:drop-shadow(0_0_8px_hsl(var(--primary)))]" />
              </div>
             <h2 className="text-3xl font-bold font-headline">How can I help you today?</h2>
-            <p className="text-muted-foreground mt-2">Start a conversation with Sage Chat.</p>
+            <p className="text-muted-foreground mt-2">Start a conversation with Pharma AI.</p>
           </div>
         )}
         {messages.map((message) => (
@@ -184,7 +184,7 @@ export default function ChatPage() {
             </Avatar>
             <div className="max-w-2xl rounded-lg p-4 bg-secondary flex items-center gap-2">
               <Loader2 className="h-5 w-5 animate-spin text-primary" />
-              <span className="text-muted-foreground animate-pulse">Sage is thinking...</span>
+              <span className="text-muted-foreground animate-pulse">Agent is thinking...</span>
             </div>
           </div>
         )}
