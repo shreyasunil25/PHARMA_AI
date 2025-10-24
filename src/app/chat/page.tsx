@@ -169,7 +169,7 @@ export default function ChatPage() {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <div className="flex h-screen flex-col relative">
+        <div className="flex h-screen flex-col relative bg-grid">
            <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80"
@@ -259,7 +259,7 @@ export default function ChatPage() {
                       <h3 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                         <Sparkles className="h-4 w-4" /> Suggested Prompts
                       </h3>
-                      <div className="mt-2 flex flex-col items-start gap-2">
+                      <div className="mt-2 flex flex-wrap items-start gap-2">
                         {message.alternatives.map((alt, index) => (
                           <Button
                             key={index}
