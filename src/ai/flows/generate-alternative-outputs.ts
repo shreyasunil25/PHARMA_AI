@@ -41,11 +41,11 @@ const generateAlternativeOutputsPrompt = ai.definePrompt({
   name: 'generateAlternativeOutputsPrompt',
   input: {schema: GenerateAlternativeOutputsInputSchema},
   output: {schema: GenerateAlternativeOutputsOutputSchema},
-  prompt: `You are an AI chatbot. The user has provided the following prompt:
+  prompt: `You are an AI assistant. The user has provided the following prompt:
 
-  {{prompt}}
+  "{{prompt}}"
 
-  Generate {{numOutputs}} alternative responses to the prompt. Each response should be unique and offer a different perspective or approach to answering the prompt. Return the responses as a JSON array of strings under the "alternatives" key.`,
+  Generate {{numOutputs}} alternative, short, and actionable follow-up questions or prompts based on the original one. Each suggestion should be unique and concise (a few words). Return the suggestions as a JSON array of strings under the "alternatives" key.`,
 });
 
 const generateAlternativeOutputsFlow = ai.defineFlow(
