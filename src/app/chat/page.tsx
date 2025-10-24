@@ -39,6 +39,7 @@ import {
   SidebarGroupContent,
   SidebarFooter,
 } from '@/components/ui/sidebar';
+import { marked } from 'marked';
 
 type ChatMessage = {
   id: string;
@@ -230,7 +231,7 @@ export default function ChatPage() {
                 >
                   <div
                     className="prose prose-sm dark:prose-invert prose-p:leading-relaxed prose-pre:bg-background/50 prose-pre:font-code"
-                    dangerouslySetInnerHTML={{ __html: message.content }}
+                    dangerouslySetInnerHTML={{ __html: marked(message.content) as string }}
                   />
 
                   {message.sources && message.sources.length > 0 && (
