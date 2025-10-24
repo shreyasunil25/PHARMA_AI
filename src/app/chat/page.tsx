@@ -230,7 +230,7 @@ export default function ChatPage() {
                 >
                   <div
                     className="prose prose-sm dark:prose-invert prose-p:leading-relaxed prose-pre:bg-background/50 prose-pre:font-code"
-                    dangerouslySetInnerHTML={{ __html: message.content.replace(/\n/g, '<br />') }}
+                    dangerouslySetInnerHTML={{ __html: message.content }}
                   />
 
                   {message.sources && message.sources.length > 0 && (
