@@ -39,14 +39,12 @@ import {
   SidebarGroupContent,
   SidebarFooter,
 } from '@/components/ui/sidebar';
-import { marked } from 'marked';
 
 type ChatMessage = {
   id: string;
   role: 'user' | 'assistant';
   content: string;
-  sources?: AIResponse['sources'];
-  alternatives?: AIResponse['alternatives'];
+  data?: AIResponse;
 };
 
 const chatHistory = [
@@ -55,6 +53,30 @@ const chatHistory = [
     { id: '3', title: 'Toxicity prediction model' },
     { id: '4', title: 'Compound clustering results' },
 ];
+
+function ResponseData({ data }: { data: AIResponse }) {
+  const renderObject = (obj: Record<string, any>, title: string) => {
+    if (!obj || Object.keys(obj).length === 0) return null;
+    return (
+      <div className="mt-4">
+        <h3 className="font-semibold text-lg mb-2 capitalize">{title}</h3>
+        <pre className="bg-background/50 p-4 rounded-md overflow-x-auto text-sm font-code">
+          {JSON.stringify(obj, null, 2)}
+        </pre>
+      </div>
+    );
+  };
+
+  return (
+    <div className="prose prose-sm dark:prose-invert prose-p:leading-relaxed">
+      <p>{data.molecule}</p>
+      {renderObject(data.market, 'market')}
+      {renderObject(data.trade, 'trade')}
+      {renderObject(data.patents, 'patents')}
+      {renderObject(data.clinical, 'clinical')}
+    </div>
+  );
+}
 
 
 export default function ChatPage() {
@@ -91,9 +113,8 @@ export default function ChatPage() {
       const assistantMessage: ChatMessage = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: aiResponse.response,
-        sources: aiResponse.sources,
-        alternatives: aiResponse.alternatives,
+        content: aiResponse.molecule,
+        data: aiResponse,
       };
       setMessages((prev) => [...prev, assistantMessage]);
     });
@@ -229,51 +250,12 @@ export default function ChatPage() {
                       : 'bg-secondary'
                   )}
                 >
-                  <div
-                    className="prose prose-sm dark:prose-invert prose-p:leading-relaxed prose-pre:bg-background/50 prose-pre:font-code"
-                    dangerouslySetInnerHTML={{ __html: marked(message.content) as string }}
-                  />
-
-                  {message.sources && message.sources.length > 0 && (
-                    <div className="mt-4">
-                      <h3 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-                        <LinkIcon className="h-4 w-4" /> Sources
-                      </h3>
-                      <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-2">
-                        {message.sources.map((source, index) => (
-                          <a
-                            key={index}
-                            href={source.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-2 text-sm text-accent hover:text-accent/80 p-2 bg-accent/10 rounded-md transition-colors"
-                          >
-                            <ChevronRight className="h-4 w-4 flex-shrink-0" />
-                            <span className="truncate">{source.title}</span>
-                          </a>
-                        ))}
-                      </div>
+                  {message.role === 'user' ? (
+                    <div className="prose prose-sm dark:prose-invert">
+                      {message.content}
                     </div>
-                  )}
-                  {message.alternatives && message.alternatives.length > 0 && (
-                    <div className="mt-4">
-                      <h3 className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-                        <Sparkles className="h-4 w-4" /> Suggested Prompts
-                      </h3>
-                      <div className="mt-2 flex flex-wrap items-start gap-2">
-                        {message.alternatives.map((alt, index) => (
-                          <Button
-                            key={index}
-                            variant="ghost"
-                            size="sm"
-                            className="text-accent hover:text-accent h-auto text-left justify-start"
-                            onClick={() => handleNewPrompt(alt)}
-                          >
-                            {alt}
-                          </Button>
-                        ))}
-                      </div>
-                    </div>
+                  ) : (
+                    message.data && <ResponseData data={message.data} />
                   )}
                 </div>
                 {message.role === 'user' && (
