@@ -19,7 +19,7 @@ import {
   User,
   FolderKanban,
 } from 'lucide-react';
-import { getAiChatResponse, type AIResponse } from './actions';
+import { getAiChatResponse } from './actions';
 import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Logo } from '@/components/logo';
@@ -44,7 +44,6 @@ type ChatMessage = {
   id: string;
   role: 'user' | 'assistant';
   content: string;
-  data?: AIResponse;
 };
 
 const chatHistory = [
@@ -53,31 +52,6 @@ const chatHistory = [
     { id: '3', title: 'Toxicity prediction model' },
     { id: '4', title: 'Compound clustering results' },
 ];
-
-function ResponseData({ data }: { data: AIResponse }) {
-  const renderObject = (obj: Record<string, any>, title: string) => {
-    if (!obj || Object.keys(obj).length === 0) return null;
-    return (
-      <div className="mt-4">
-        <h3 className="font-semibold text-lg mb-2 capitalize">{title}</h3>
-        <pre className="bg-background/50 p-4 rounded-md overflow-x-auto text-sm font-code">
-          {JSON.stringify(obj, null, 2)}
-        </pre>
-      </div>
-    );
-  };
-
-  return (
-    <div className="prose prose-sm dark:prose-invert prose-p:leading-relaxed">
-      <p>{data.molecule}</p>
-      {renderObject(data.market, 'market')}
-      {renderObject(data.trade, 'trade')}
-      {renderObject(data.patents, 'patents')}
-      {renderObject(data.clinical, 'clinical')}
-    </div>
-  );
-}
-
 
 export default function ChatPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -113,8 +87,7 @@ export default function ChatPage() {
       const assistantMessage: ChatMessage = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: aiResponse.molecule,
-        data: aiResponse,
+        content: aiResponse,
       };
       setMessages((prev) => [...prev, assistantMessage]);
     });
@@ -255,7 +228,7 @@ export default function ChatPage() {
                       {message.content}
                     </div>
                   ) : (
-                    message.data && <ResponseData data={message.data} />
+                    <pre className="text-sm font-code whitespace-pre-wrap">{message.content}</pre>
                   )}
                 </div>
                 {message.role === 'user' && (

@@ -3,38 +3,24 @@
 import fs from 'fs/promises';
 import path from 'path';
 
-export type AIResponse = {
-  molecule: string;
-  market: Record<string, any>;
-  trade: Record<string, any>;
-  patents: Record<string, any>;
-  clinical: Record<string, any>;
-};
+const ERROR_RESPONSE = "This is a demo. Please try one of the example prompts.";
 
-const ERROR_RESPONSE: AIResponse = {
-  molecule: "This is a demo. Please try one of the example prompts.",
-  market: {},
-  trade: {},
-  patents: {},
-  clinical: {},
-};
-
-async function parseResponsesFile(): Promise<Map<string, AIResponse>> {
+async function parseResponsesFile(): Promise<Map<string, string>> {
   const filePath = path.join(process.cwd(), 'src', 'app', 'chat', 'example_chatbot_responses.txt');
   const fileContent = await fs.readFile(filePath, 'utf-8');
   
-  const responses = new Map<string, AIResponse>();
-  const blocks = fileContent.split('PROMPT:').slice(1);
+  const responses = new Map<string, string>();
+  const blocks = fileContent.split('--------------------------------------------------').slice(0, -1);
 
   for (const block of blocks) {
-    const parts = block.split('RESPONSE:');
-    if (parts.length === 2) {
-      const prompt = parts[0].trim().toLowerCase();
-      try {
-        const responseJson = JSON.parse(parts[1].trim());
-        responses.set(prompt, responseJson);
-      } catch (error) {
-        console.error('Failed to parse JSON for prompt:', prompt, error);
+    const promptMatch = block.match(/PROMPT:\s*([\s\S]*?)\s*RESPONSE:/);
+    const responseMatch = block.match(/RESPONSE:\s*([\s\S]*)/);
+    
+    if (promptMatch && responseMatch) {
+      const prompt = promptMatch[1].trim().toLowerCase();
+      const response = responseMatch[1].trim();
+      if (prompt) {
+        responses.set(prompt, response);
       }
     }
   }
@@ -42,7 +28,7 @@ async function parseResponsesFile(): Promise<Map<string, AIResponse>> {
   return responses;
 }
 
-export async function getAiChatResponse(prompt: string): Promise<AIResponse> {
+export async function getAiChatResponse(prompt: string): Promise<string> {
   try {
     const responses = await parseResponsesFile();
     const normalizedPrompt = prompt.trim().toLowerCase();
@@ -54,12 +40,6 @@ export async function getAiChatResponse(prompt: string): Promise<AIResponse> {
     }
   } catch (error) {
     console.error('Error reading or parsing example responses:', error);
-    return {
-      molecule: "Sorry, I encountered an internal error reading the demo data.",
-      market: {},
-      trade: {},
-      patents: {},
-      clinical: {},
-    };
+    return "Sorry, I encountered an internal error reading the demo data.";
   }
 }
