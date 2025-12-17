@@ -1,0 +1,74 @@
+PROMPT: Aspirin
+RESPONSE:
+{
+  "molecule": "Aspirin",
+  "market": {
+    "global_revenue_2023": "USD 2.5 Billion",
+    "key_players": ["Bayer AG", "Eli Lilly and Company", "Pfizer Inc."],
+    "market_trends": ["Increased use in cardiovascular disease prevention", "Growing demand in emerging markets"]
+  },
+  "trade": {
+    "top_exporters": ["Germany", "China", "India"],
+    "top_importers": ["USA", "United Kingdom", "Japan"],
+    "hs_code": "2918.22"
+  },
+  "patents": {
+    "key_patent_expirations": ["Composition patent expired in 2005", "Several formulation patents remain active"],
+    "recent_filings": ["New formulations for faster absorption", "Combination therapies with other drugs"]
+  },
+  "clinical": {
+    "ongoing_trials": "75 active trials",
+    "recent_findings": "Potential benefits in cancer prevention being investigated",
+    "common_side_effects": ["Stomach irritation", "Bleeding"]
+  }
+}
+
+PROMPT: Ibuprofen
+RESPONSE:
+{
+  "molecule": "Ibuprofen",
+  "market": {
+    "global_revenue_2023": "USD 4.8 Billion",
+    "key_players": ["Pfizer Inc.", "GlaxoSmithKline plc", "Johnson & Johnson"],
+    "market_trends": ["Development of long-acting formulations", "Increased OTC availability"]
+  },
+  "trade": {
+    "top_exporters": ["China", "India", "USA"],
+    "top_importers": ["Germany", "France", "Canada"],
+    "hs_code": "2916.39"
+  },
+  "patents": {
+    "key_patent_expirations": ["Core patent expired in 1985", "Numerous secondary patents on specific formulations"],
+    "recent_filings": ["Topical gel formulations", "IV formulations for hospital use"]
+  },
+  "clinical": {
+    "ongoing_trials": "42 active trials",
+    "recent_findings": "Studies on efficacy for specific types of inflammatory pain",
+    "common_side_effects": ["Nausea", "Risk of kidney problems with long-term use"]
+  }
+}
+
+PROMPT: Metformin
+RESPONSE:
+{
+  "molecule": "Metformin",
+  "market": {
+    "global_revenue_2023": "USD 6.1 Billion",
+    "key_players": ["Bristol-Myers Squibb", "Merck & Co.", "Sun Pharmaceutical"],
+    "market_trends": ["First-line therapy for Type 2 Diabetes", "Research into anti-aging properties"]
+  },
+  "trade": {
+    "top_exporters": ["India", "China", "Slovenia"],
+    "top_importers": ["USA", "Germany", "Brazil"],
+    "hs_code": "2925.29"
+  },
+  "patents": {
+    "key_patent_expirations": ["Original patent expired in 2000", "Extended-release versions have later expirations"],
+    "recent_filings": ["Combination drugs with newer diabetes medications", "Novel delivery systems"]
+  },
+  "clinical": {
+    "ongoing_trials": "150+ active trials",
+    "recent_findings": "Investigated for use in PCOS, and as an adjunct in cancer therapy.",
+    "common_side_effects": ["Gastrointestinal upset", "Lactic acidosis (rare)"]
+  }
+}
