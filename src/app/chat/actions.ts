@@ -14,23 +14,28 @@ async function parseResponsesFile(): Promise<Map<string, string>> {
   const fileContent = await fs.readFile(filePath, 'utf-8');
   
   const responses = new Map<string, string>();
-  const blocks = fileContent.split('--------------------------------------------------').slice(0, -1);
+  const blocks = fileContent.split('--------------------------------------------------');
 
   for (const block of blocks) {
-    const promptMatch = block.match(/PROMPT:\s*([\s\S]*?)\s*RESPONSE:/);
-    const responseMatch = block.match(/RESPONSE:\s*([\s\S]*)/);
-    
-    if (promptMatch && responseMatch) {
+    if (block.trim() === '') continue;
+
+    const promptMatch = block.match(/PROMPT:\s*([\s\S]*?)RESPONSE:/);
+    if (promptMatch) {
       const prompt = promptMatch[1].trim().toLowerCase();
-      const response = responseMatch[1].trim();
-      if (prompt) {
-        responses.set(prompt, response);
+      // Split the block at the first occurrence of "RESPONSE:" and take the second part.
+      const responseContent = block.split(/RESPONSE:/)[1];
+      if (responseContent) {
+        const response = responseContent.trim();
+        if (prompt) {
+          responses.set(prompt, response);
+        }
       }
     }
   }
   
   return responses;
 }
+
 
 export async function getAiChatResponse(prompt: string): Promise<string> {
   try {

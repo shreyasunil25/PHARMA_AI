@@ -2,7 +2,7 @@ PROMPT:
 ibuprofen
 
 RESPONSE:
-Here’s a quick analysis of ibuprofen and its innovation potential 👇
+ Here’s a quick analysis of ibuprofen and its innovation potential 👇
 
 • Molecule overview  
   – Ibuprofen is a non-steroidal anti-inflammatory drug (NSAID) used for pain, fever, and inflammation  
@@ -68,7 +68,7 @@ PROMPT:
 respiratory disease repurposing
 
 RESPONSE:
-Here’s a high-level view of repurposing opportunities in respiratory diseases 👇
+ Here’s a high-level view of repurposing opportunities in respiratory diseases 👇
 
 • Target therapy areas  
   – Asthma  
