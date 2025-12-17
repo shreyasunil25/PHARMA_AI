@@ -22,7 +22,6 @@ async function parseResponsesFile(): Promise<Map<string, string>> {
     
     if (promptMatch && responseMatch) {
       const prompt = promptMatch[1].trim().toLowerCase();
-      // The fix is here: ensuring the response is trimmed correctly after the label.
       const response = responseMatch[1].trim();
       if (prompt) {
         responses.set(prompt, response);
