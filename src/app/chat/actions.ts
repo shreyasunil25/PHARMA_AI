@@ -34,7 +34,7 @@ async function parseResponsesFile(): Promise<Map<string, string>> {
 
 export async function getAiChatResponse(prompt: string): Promise<string> {
   try {
-    await artificialDelay(1000); // Add a 1-second delay
+    await artificialDelay(2500); // Add a 2.5-second delay
     const responses = await parseResponsesFile();
     const normalizedPrompt = prompt.trim().toLowerCase();
 
