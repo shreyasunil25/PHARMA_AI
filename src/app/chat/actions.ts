@@ -22,10 +22,9 @@ async function parseResponsesFile(): Promise<Map<string, string>> {
     const promptMatch = block.match(/PROMPT:\s*([\s\S]*?)RESPONSE:/);
     if (promptMatch) {
       const prompt = promptMatch[1].trim().toLowerCase();
-      // Split the block at the first occurrence of "RESPONSE:" and take the second part.
       const responseContent = block.split(/RESPONSE:/)[1];
       if (responseContent) {
-        const response = responseContent.trim();
+        const response = responseContent.trimStart();
         if (prompt) {
           responses.set(prompt, response);
         }
