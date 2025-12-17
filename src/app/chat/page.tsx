@@ -53,6 +53,30 @@ const chatHistory = [
     { id: '4', title: 'Compound clustering results' },
 ];
 
+function TypingResponse({ text }: { text: string }) {
+  const [displayedText, setDisplayedText] = useState('');
+  const typingSpeed = 10; // milliseconds per character
+
+  useEffect(() => {
+    setDisplayedText(''); // Reset when text changes
+    if (text) {
+      let i = 0;
+      const intervalId = setInterval(() => {
+        setDisplayedText((prev) => prev + text.charAt(i));
+        i++;
+        if (i >= text.length) {
+          clearInterval(intervalId);
+        }
+      }, typingSpeed);
+
+      return () => clearInterval(intervalId);
+    }
+  }, [text]);
+
+  return <pre className="text-sm font-code whitespace-pre-wrap">{displayedText}</pre>;
+}
+
+
 export default function ChatPage() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
@@ -67,7 +91,7 @@ export default function ChatPage() {
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages]);
+  }, [messages, isPending]);
 
   const handleNewChat = () => {
     setMessages([]);
@@ -82,14 +106,22 @@ export default function ChatPage() {
     };
     setMessages((prev) => [...prev, userMessage]);
 
-    startTransition(async () => {
-      const aiResponse = await getAiChatResponse(prompt);
-      const assistantMessage: ChatMessage = {
+    const assistantMessagePlaceholder: ChatMessage = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: aiResponse,
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
+        content: '', // Start with empty content
+    };
+    setMessages((prev) => [...prev, assistantMessagePlaceholder]);
+
+    startTransition(async () => {
+      const aiResponse = await getAiChatResponse(prompt);
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === assistantMessagePlaceholder.id
+            ? { ...msg, content: aiResponse }
+            : msg
+        )
+      );
     });
   };
 
@@ -199,7 +231,7 @@ export default function ChatPage() {
                 <p className="text-muted-foreground mt-2">Start a conversation with Pharma AI.</p>
               </div>
             )}
-            {messages.map((message) => (
+            {messages.map((message, index) => (
               <div
                 key={message.id}
                 className={cn(
@@ -228,7 +260,16 @@ export default function ChatPage() {
                       {message.content}
                     </div>
                   ) : (
-                    <pre className="text-sm font-code whitespace-pre-wrap">{message.content}</pre>
+                    <>
+                      {isPending && index === messages.length - 1 && message.content === '' ? (
+                         <div className="flex items-center gap-2">
+                            <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                            <span className="text-muted-foreground animate-pulse">Agent is thinking...</span>
+                        </div>
+                      ) : (
+                        <TypingResponse text={message.content} />
+                      )}
+                    </>
                   )}
                 </div>
                 {message.role === 'user' && (
@@ -241,20 +282,6 @@ export default function ChatPage() {
                 )}
               </div>
             ))}
-            {isPending && (
-              <div className="flex items-start gap-4">
-                <Avatar className="h-8 w-8 border-2 border-primary shadow-glow-primary">
-                  {aiAvatar && <AvatarImage src={aiAvatar.imageUrl} alt="AI Avatar" />}
-                  <AvatarFallback>
-                    <Bot />
-                  </AvatarFallback>
-                </Avatar>
-                <div className="max-w-2xl rounded-lg p-4 bg-secondary flex items-center gap-2">
-                  <Loader2 className="h-5 w-5 animate-spin text-primary" />
-                  <span className="text-muted-foreground animate-pulse">Agent is thinking...</span>
-                </div>
-              </div>
-            )}
             <div ref={messagesEndRef} />
           </main>
 
