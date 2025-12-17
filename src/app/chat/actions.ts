@@ -19,15 +19,18 @@ async function parseResponsesFile(): Promise<Map<string, string>> {
   for (const block of blocks) {
     if (block.trim() === '') continue;
 
-    const promptMatch = block.match(/PROMPT:\s*([\s\S]*?)RESPONSE:/);
-    if (promptMatch) {
-      const prompt = promptMatch[1].trim().toLowerCase();
-      const responseContent = block.split(/RESPONSE:/)[1];
-      if (responseContent) {
-        const response = responseContent.trimStart();
-        if (prompt) {
-          responses.set(prompt, response);
-        }
+    const promptHeader = 'PROMPT:';
+    const responseHeader = 'RESPONSE:';
+
+    const promptStartIndex = block.indexOf(promptHeader);
+    const responseStartIndex = block.indexOf(responseHeader);
+
+    if (promptStartIndex !== -1 && responseStartIndex !== -1) {
+      const prompt = block.substring(promptStartIndex + promptHeader.length, responseStartIndex).trim().toLowerCase();
+      const response = block.substring(responseStartIndex + responseHeader.length).trim();
+      
+      if (prompt) {
+        responses.set(prompt, response);
       }
     }
   }
